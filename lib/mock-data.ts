@@ -1,16 +1,18 @@
 // Mock data layer — used whenever Supabase is not configured (offline demo mode).
 import type { Alert, AlertStatus, Hydrophone, SoundClass, SoundEvent } from "./types";
 
-// The 8 hydrophones along the Mangystau coast (exact coordinates from the build plan).
+// The 8 hydrophones in the northern Caspian sturgeon-poaching zones (open water):
+//   У1–У4 — Урало-Каспийский канал (русло Урала при впадении в Каспий, Атырауская обл.)
+//   К1–К4 — река Кигач (рукав Волги) при впадении в северо-западный Каспий
 export const HYDROPHONES: Hydrophone[] = [
-  { id: "A1", name: "Буй А1", lat: 43.65, lng: 51.2 },
-  { id: "A2", name: "Буй А2", lat: 43.75, lng: 51.05 },
-  { id: "A3", name: "Буй А3", lat: 43.85, lng: 51.15 },
-  { id: "A4", name: "Буй А4", lat: 43.95, lng: 51.3 },
-  { id: "B1", name: "Буй Б1", lat: 44.05, lng: 51.1 },
-  { id: "B2", name: "Буй Б2", lat: 44.15, lng: 51.25 },
-  { id: "B3", name: "Буй Б3", lat: 44.25, lng: 51.05 },
-  { id: "B4", name: "Буй Б4", lat: 44.35, lng: 51.2 },
+  { id: "U1", name: "Урал-1", lat: 46.6, lng: 51.5 },
+  { id: "U2", name: "Урал-2", lat: 46.58, lng: 51.72 },
+  { id: "U3", name: "Урал-3", lat: 46.44, lng: 51.84 },
+  { id: "U4", name: "Урал-4", lat: 46.3, lng: 51.95 },
+  { id: "K1", name: "Кигач-1", lat: 45.85, lng: 49.45 },
+  { id: "K2", name: "Кигач-2", lat: 45.78, lng: 49.55 },
+  { id: "K3", name: "Кигач-3", lat: 45.9, lng: 49.6 },
+  { id: "K4", name: "Кигач-4", lat: 45.75, lng: 49.3 },
 ].map((h, i) => ({
   ...h,
   battery: 72 + ((i * 7) % 27), // 72-98, stable per buoy
@@ -78,9 +80,9 @@ export function generateAlerts(count = 55, seed = 7): Alert[] {
   const statuses: AlertStatus[] = ["active", "dispatched", "resolved", "resolved", "resolved"];
   const alerts: Alert[] = [];
   for (let i = 0; i < count; i++) {
-    // pick 2-3 detecting hydrophones, biased toward Zone B (indices 4-7)
-    const biasB = r() < 0.6;
-    const pool = biasB ? HYDROPHONES.slice(3) : HYDROPHONES;
+    // pick 2-3 detecting hydrophones from ONE cluster (Урал 0-3 / Кигач 4-7),
+    // biased toward the Kigach zone, so the triangulated alert sits near real buoys.
+    const pool = r() < 0.6 ? HYDROPHONES.slice(4) : HYDROPHONES.slice(0, 4);
     const k = r() < 0.4 ? 3 : 2;
     const picked = [...pool].sort(() => r() - 0.5).slice(0, k);
     const lat = picked.reduce((s, h) => s + h.lat, 0) / picked.length + (r() - 0.5) * 0.05;

@@ -29,7 +29,7 @@ interface Toast {
 }
 
 function makeSyntheticAlert(): Alert {
-  const pool = HYDROPHONES.slice(3); // Zone B bias
+  const pool = HYDROPHONES.slice(4); // Kigach cluster
   const picked = [...pool].sort(() => Math.random() - 0.5).slice(0, 2);
   const lat = picked.reduce((s, h) => s + h.lat, 0) / picked.length + (Math.random() - 0.5) * 0.05;
   const lng = picked.reduce((s, h) => s + h.lng, 0) / picked.length + (Math.random() - 0.5) * 0.05;

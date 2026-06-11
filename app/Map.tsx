@@ -58,8 +58,8 @@ export default function Map({
   fogZones = [],
   selectedId = null,
   onSelectHydrophone,
-  center = [43.65, 51.2],
-  zoom = 9,
+  center = [46.15, 50.6],
+  zoom = 8,
 }: MapProps) {
   const byId = new globalThis.Map<string, Hydrophone>(hydrophones.map((h) => [h.id, h]));
 

@@ -27,14 +27,14 @@ if (!url || !key || key.startsWith("REPLACE")) {
 }
 
 const HYDROPHONES = [
-  { id: "A1", name: "Буй А1", lat: 43.65, lng: 51.2 },
-  { id: "A2", name: "Буй А2", lat: 43.75, lng: 51.05 },
-  { id: "A3", name: "Буй А3", lat: 43.85, lng: 51.15 },
-  { id: "A4", name: "Буй А4", lat: 43.95, lng: 51.3 },
-  { id: "B1", name: "Буй Б1", lat: 44.05, lng: 51.1 },
-  { id: "B2", name: "Буй Б2", lat: 44.15, lng: 51.25 },
-  { id: "B3", name: "Буй Б3", lat: 44.25, lng: 51.05 },
-  { id: "B4", name: "Буй Б4", lat: 44.35, lng: 51.2 },
+  { id: "U1", name: "Урал-1", lat: 46.6, lng: 51.5 },
+  { id: "U2", name: "Урал-2", lat: 46.58, lng: 51.72 },
+  { id: "U3", name: "Урал-3", lat: 46.44, lng: 51.84 },
+  { id: "U4", name: "Урал-4", lat: 46.3, lng: 51.95 },
+  { id: "K1", name: "Кигач-1", lat: 45.85, lng: 49.45 },
+  { id: "K2", name: "Кигач-2", lat: 45.78, lng: 49.55 },
+  { id: "K3", name: "Кигач-3", lat: 45.9, lng: 49.6 },
+  { id: "K4", name: "Кигач-4", lat: 45.75, lng: 49.3 },
 ].map((h, i) => ({
   ...h,
   battery: 72 + ((i * 7) % 27),

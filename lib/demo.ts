@@ -1,6 +1,7 @@
 // Demo simulation engine — spawns virtual poacher boats, moves them, and computes
 // per-hydrophone acoustic intensity so markers light up and triangulation can run.
 import { buildBoat, haversineKm, type Detection } from "./triangulation";
+import { HYDROPHONES } from "./mock-data";
 import type { Boat, Hydrophone } from "./types";
 
 export interface SimBoat {
@@ -12,7 +13,7 @@ export interface SimBoat {
   speedKn: number;
 }
 
-const BOUNDS = { minLat: 43.62, maxLat: 44.38, minLng: 50.95, maxLng: 51.38 };
+const BOUNDS = { minLat: 45.6, maxLat: 46.7, minLng: 49.1, maxLng: 52.05 };
 const DETECT_RANGE_KM = 22; // max distance a hydrophone can hear a motor
 const DETECT_THRESHOLD = 0.18; // intensity above which a motor is "detected"
 
@@ -21,10 +22,12 @@ export function createSimBoats(count: number): SimBoat[] {
   for (let i = 0; i < count; i++) {
     const heading = Math.random() * Math.PI * 2;
     const speed = 0.004 + Math.random() * 0.006;
+    // Spawn near a random buoy so a poacher is actually within detection range.
+    const origin = HYDROPHONES[Math.floor(Math.random() * HYDROPHONES.length)];
     boats.push({
       id: `boat_${Date.now()}_${i}`,
-      lat: BOUNDS.minLat + Math.random() * (BOUNDS.maxLat - BOUNDS.minLat),
-      lng: BOUNDS.minLng + Math.random() * (BOUNDS.maxLng - BOUNDS.minLng),
+      lat: origin.lat + (Math.random() - 0.5) * 0.1,
+      lng: origin.lng + (Math.random() - 0.5) * 0.1,
       vLat: Math.sin(heading) * speed,
       vLng: Math.cos(heading) * speed,
       speedKn: Math.round(8 + Math.random() * 22),

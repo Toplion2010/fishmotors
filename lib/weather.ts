@@ -12,7 +12,7 @@ export interface FogZone {
 function mockWeather(): WeatherInfo[] {
   // Deterministic; buoys А3 and Б2 are foggy so the demo always renders fog zones.
   return HYDROPHONES.map((h, i) => {
-    const foggy = h.id === "A3" || h.id === "B2";
+    const foggy = h.id === "U3" || h.id === "K2";
     return {
       hydrophoneId: h.id,
       temperatureC: Math.round(14 + ((i * 13) % 9)),

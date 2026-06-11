@@ -148,7 +148,7 @@ export default function Home() {
             <div className="text-lg font-bold tracking-wide">
               Fish<span className="text-teal">Motors</span>
             </div>
-            <div className="text-[11px] text-muted">Мониторинг Каспия · Мангистау</div>
+            <div className="text-[11px] text-muted">Мониторинг Каспия · Атырау</div>
           </div>
           <nav className="ml-4 hidden gap-1 sm:flex">
             <Link href="/" className="btn btn-active rounded-md px-3 py-1.5 text-sm">Карта</Link>

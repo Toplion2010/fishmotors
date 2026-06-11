@@ -1,7 +1,7 @@
 # 🐟 FishMotors
 
 **Платформа обнаружения незаконного промысла на Каспии с помощью гидрофонов**
-Hydrophone-based illegal-fishing detection platform for the Caspian Sea (Mangystau region, Kazakhstan).
+Hydrophone-based illegal-fishing detection platform for the northern Caspian Sea (Atyrau region, Kazakhstan).
 
 FishMotors uses a grid of underwater hydrophones to detect motor boats in restricted fishing
 zones. A rule-based acoustic classifier distinguishes engine noise from natural sea sounds,
@@ -15,7 +15,7 @@ triangulates boat positions from multiple buoys, and alerts inspectors in real t
 
 | Page | What it does |
 |---|---|
-| **Карта** (`/`) | Full-screen Leaflet map of the Mangystau coast with 8 hydrophones. Live clock, system stats, demo mode that spawns virtual poacher boats, real-time triangulation with connector lines, weather overlay with fog zones, an acoustic sound-classifier, and a per-buoy detail panel (live waveform, "listen", ML risk, telemetry, recent events). |
+| **Карта** (`/`) | Full-screen Leaflet map of the northern Caspian (Ural-Caspian canal + Kigach) with 8 hydrophones. Live clock, system stats, demo mode that spawns virtual poacher boats, real-time triangulation with connector lines, weather overlay with fog zones, an acoustic sound-classifier, and a per-buoy detail panel (live waveform, "listen", ML risk, telemetry, recent events). |
 | **Тревоги** (`/alerts`) | Alert history table with status/date filters, detail modal with mini-map, "Отправить патруль" dispatch workflow, live toast notifications, and real-time updates. |
 | **Аналитика** (`/analytics`) | Risk heatmap, incidents-by-hour bar chart, 30-day trend line, top risky time windows, hydrophone leaderboard, and fog-frequency by zone. |
 
@@ -94,9 +94,11 @@ supabase/schema.sql   3 tables: hydrophones, sound_events, alerts
 scripts/seed.mjs      Seeds the 8 buoys into Supabase
 ```
 
-### Hydrophone grid (Mangystau coast)
-`Буй А1` (43.65, 51.20) · `А2` (43.75, 51.05) · `А3` (43.85, 51.15) · `А4` (43.95, 51.30)
-`Буй Б1` (44.05, 51.10) · `Б2` (44.15, 51.25) · `Б3` (44.25, 51.05) · `Б4` (44.35, 51.20)
+### Hydrophone grid (northern Caspian sturgeon zones)
+**Урало-Каспийский канал** (русло Урала при впадении в Каспий, Атырауская обл.):
+`Урал-1` (46.60, 51.50) · `Урал-2` (46.58, 51.72) · `Урал-3` (46.44, 51.84) · `Урал-4` (46.30, 51.95)
+**Кигач** (рукав Волги, северо-западный Каспий):
+`Кигач-1` (45.85, 49.45) · `Кигач-2` (45.78, 49.55) · `Кигач-3` (45.90, 49.60) · `Кигач-4` (45.75, 49.30)
 
 ---
 

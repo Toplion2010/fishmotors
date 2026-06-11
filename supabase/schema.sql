@@ -1,7 +1,7 @@
 -- FishMotors — Supabase schema (paste into the Supabase SQL Editor and Run).
 -- After running, set NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local and the app uses the live DB.
 
--- 1. Hydrophones (the 8 buoys along the Mangystau coast)
+-- 1. Hydrophones (the 8 buoys in the northern Caspian: Ural-Caspian canal + Kigach)
 create table if not exists hydrophones (
   id          text primary key,
   name        text not null,

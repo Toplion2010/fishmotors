@@ -28,8 +28,8 @@ function HeatLayer({ points }: { points: [number, number, number][] }) {
 export default function HeatMap({ points }: { points: [number, number, number][] }) {
   return (
     <MapContainer
-      center={[44.0, 51.18]}
-      zoom={8}
+      center={[46.15, 50.6]}
+      zoom={7}
       className="h-full w-full"
       zoomControl={false}
       attributionControl={false}

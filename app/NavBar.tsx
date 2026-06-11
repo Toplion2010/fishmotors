@@ -22,7 +22,7 @@ export default function NavBar() {
           <div className="text-base font-bold tracking-wide">
             Fish<span className="text-teal">Motors</span>
           </div>
-          <div className="text-[11px] text-muted">Мониторинг Каспия · Мангистау</div>
+          <div className="text-[11px] text-muted">Мониторинг Каспия · Атырау</div>
         </div>
       </div>
       <nav className="flex gap-1">
