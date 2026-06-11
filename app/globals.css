@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --background: #0a1628;
+  --panel: #0f1f38;
+  --panel-2: #112240;
+  --border: #1e3a5f;
+  --foreground: #e2e8f0;
+  --muted: #94a3b8;
+  --teal: #2dd4bf;
+  --teal-dim: #14b8a6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-panel: var(--panel);
+  --color-panel2: var(--panel-2);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-teal: var(--teal);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Segoe UI", system-ui, Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Leaflet must fill its container and sit under the UI panels */
+.leaflet-container {
+  background: #07101f;
+  font-family: inherit;
+}
+.leaflet-tile {
+  filter: brightness(0.78) saturate(0.85) contrast(1.05);
+}
+.leaflet-control-attribution {
+  background: rgba(10, 22, 40, 0.7) !important;
+  color: var(--muted) !important;
+}
+.leaflet-control-attribution a {
+  color: var(--teal) !important;
+}
+
+/* Hydrophone divIcon markers */
+.hp-marker {
+  position: relative;
+  width: 18px;
+  height: 18px;
+}
+.hp-core {
+  position: absolute;
+  inset: 4px;
+  border-radius: 9999px;
+  box-shadow: 0 0 8px 2px currentColor;
+  background: currentColor;
+}
+.hp-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  opacity: 0;
+}
+.hp-green {
+  color: #22c55e;
+}
+.hp-yellow {
+  color: #eab308;
+}
+.hp-orange {
+  color: #f97316;
+}
+.hp-red {
+  color: #ef4444;
+}
+.hp-active .hp-ring {
+  animation: hp-pulse 1.4s ease-out infinite;
+}
+@keyframes hp-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* Boat marker */
+.boat-marker {
+  font-size: 22px;
+  line-height: 1;
+  filter: drop-shadow(0 0 6px rgba(45, 212, 191, 0.9));
+}
+
+.fog-zone {
+  fill: #cbd5e1;
+  fill-opacity: 0.18;
+  stroke: #cbd5e1;
+  stroke-opacity: 0.3;
+}
+
+/* Generic UI helpers */
+.panel {
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+}
+.btn {
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--foreground);
+  transition: all 0.15s ease;
+}
+.btn:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.btn-active {
+  background: var(--teal);
+  color: #04121f;
+  border-color: var(--teal);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, #112240 25%, #1a2f50 50%, #112240 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 6px;
+}
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.toast-enter {
+  animation: toast-in 0.3s ease-out;
+}
