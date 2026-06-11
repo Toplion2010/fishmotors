@@ -7,6 +7,8 @@ FishMotors uses a grid of underwater hydrophones to detect motor boats in restri
 zones. A rule-based acoustic classifier distinguishes engine noise from natural sea sounds,
 triangulates boat positions from multiple buoys, and alerts inspectors in real time — even in fog.
 
+### 🔗 Live demo: **https://fishmotors.vercel.app**
+
 ---
 
 ## ✨ Features
