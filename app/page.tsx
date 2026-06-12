@@ -86,7 +86,7 @@ export default function Home() {
   const [soundOpen, setSoundOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [selectedBoatId, setSelectedBoatId] = useState<string | null>(null);
-  const [resolvedBoatIds, setResolvedBoatIds] = useState<Set<string>>(new Set());
+  const resolvedRef = useRef<Set<string>>(new Set());
   const selectedHydrophone = hydrophones.find((h) => h.id === selectedId) ?? null;
   const selectedBoat = boats.find((b) => b.id === selectedBoatId) ?? null;
 
@@ -94,27 +94,35 @@ export default function Home() {
   useEffect(() => {
     if (!demoOn) {
       simBoatsRef.current = [];
+      resolvedRef.current = new Set();
       setHydrophones(HYDROPHONES.map((h) => ({ ...h })));
       setBoats([]);
-      setResolvedBoatIds(new Set());
       return;
     }
     simBoatsRef.current = [];
+    resolvedRef.current = new Set();
     const tick = () => {
       simBoatsRef.current = stepSimBoats(simBoatsRef.current);
       // Filter out boats that are not detected by any hydrophone and resolved boats
-      simBoatsRef.current = simBoatsRef.current.filter((b) => isBoatDetected(b, HYDROPHONES) && !resolvedBoatIds.has(b.id));
+      simBoatsRef.current = simBoatsRef.current.filter((b) => isBoatDetected(b, HYDROPHONES) && !resolvedRef.current.has(b.id));
       const { hydrophones: hp, boats: bs } = computeSim(HYDROPHONES, simBoatsRef.current);
       setHydrophones(hp);
-      setBoats(bs.filter(b => !resolvedBoatIds.has(b.id)));
+      setBoats(bs.filter((b) => !resolvedRef.current.has(b.id)));
     };
     tick();
     const t = setInterval(tick, 100);
     return () => clearInterval(t);
-  }, [demoOn, resolvedBoatIds]);
+  }, [demoOn]);
 
   const spawnBoat = useCallback(() => {
     simBoatsRef.current = [...simBoatsRef.current, ...createSimBoats(1)];
+  }, []);
+
+  const resolveBoat = useCallback((id: string) => {
+    resolvedRef.current.add(id);
+    simBoatsRef.current = simBoatsRef.current.filter((b) => b.id !== id);
+    setBoats((prev) => prev.filter((b) => b.id !== id));
+    setSelectedBoatId(null);
   }, []);
 
   // Load weather on first toggle-on
@@ -181,7 +189,7 @@ export default function Home() {
         }`}
       >
         <div className="pointer-events-auto space-y-3">
-          <StatCard icon={<Radio className="h-5 w-5" />} label="Гидрофоны" value={`${hydrophones.length} / 8`} />
+          <StatCard icon={<Radio className="h-5 w-5" />} label="Гидрофоны" value={`${hydrophones.length} / ${HYDROPHONES.length}`} />
           <StatCard
             icon={<Bell className="h-5 w-5" />}
             label="Активные тревоги"
@@ -271,34 +279,19 @@ export default function Home() {
             </div>
             <div className="space-y-2">
               <button
-                onClick={() => {
-                  setResolvedBoatIds(prev => new Set([...prev, selectedBoat.id]));
-                  simBoatsRef.current = simBoatsRef.current.filter(b => b.id !== selectedBoat.id);
-                  setBoats(boats.filter(b => b.id !== selectedBoat.id));
-                  setSelectedBoatId(null);
-                }}
+                onClick={() => resolveBoat(selectedBoat.id)}
                 className="w-full btn btn-primary rounded-lg px-4 py-2 text-sm font-medium bg-green-600 hover:bg-green-700"
               >
                 ✓ Разрешена
               </button>
               <button
-                onClick={() => {
-                  setResolvedBoatIds(prev => new Set([...prev, selectedBoat.id]));
-                  simBoatsRef.current = simBoatsRef.current.filter(b => b.id !== selectedBoat.id);
-                  setBoats(boats.filter(b => b.id !== selectedBoat.id));
-                  setSelectedBoatId(null);
-                }}
+                onClick={() => resolveBoat(selectedBoat.id)}
                 className="w-full btn btn-primary rounded-lg px-4 py-2 text-sm font-medium bg-orange-600 hover:bg-orange-700"
               >
                 ⚠ Активна
               </button>
               <button
-                onClick={() => {
-                  setResolvedBoatIds(prev => new Set([...prev, selectedBoat.id]));
-                  simBoatsRef.current = simBoatsRef.current.filter(b => b.id !== selectedBoat.id);
-                  setBoats(boats.filter(b => b.id !== selectedBoat.id));
-                  setSelectedBoatId(null);
-                }}
+                onClick={() => resolveBoat(selectedBoat.id)}
                 className="w-full btn btn-primary rounded-lg px-4 py-2 text-sm font-medium bg-red-600 hover:bg-red-700"
               >
                 🚨 Патруль выслан
