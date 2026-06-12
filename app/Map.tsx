@@ -17,6 +17,7 @@ interface MapProps {
   fogZones?: FogZone[];
   selectedId?: string | null;
   onSelectHydrophone?: (id: string) => void;
+  onSelectBoat?: (id: string) => void;
   center?: [number, number];
   zoom?: number;
 }
@@ -58,6 +59,7 @@ export default function Map({
   fogZones = [],
   selectedId = null,
   onSelectHydrophone,
+  onSelectBoat,
   center = [46.15, 50.6],
   zoom = 8,
 }: MapProps) {
@@ -115,11 +117,18 @@ export default function Map({
 
       {showBoats &&
         boats.map((boat) => (
-          <Marker key={boat.id} position={[boat.lat, boat.lng]} icon={boatIcon}>
+          <Marker
+            key={boat.id}
+            position={[boat.lat, boat.lng]}
+            icon={boatIcon}
+            eventHandlers={{ click: () => onSelectBoat?.(boat.id) }}
+          >
             <Tooltip direction="top" offset={[0, -12]} permanent>
               <strong>Лодка</strong> · {(boat.confidence * 100).toFixed(0)}%
               <br />
               {boat.lat.toFixed(4)}, {boat.lng.toFixed(4)}
+              {boat.status && <br />}
+              {boat.status && <em>{boat.status}</em>}
             </Tooltip>
           </Marker>
         ))}

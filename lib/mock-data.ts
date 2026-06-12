@@ -1,18 +1,32 @@
 // Mock data layer — used whenever Supabase is not configured (offline demo mode).
 import type { Alert, AlertStatus, Hydrophone, SoundClass, SoundEvent } from "./types";
 
-// The 8 hydrophones in the northern Caspian sturgeon-poaching zones (open water):
-//   У1–У4 — Урало-Каспийский канал (русло Урала при впадении в Каспий, Атырауская обл.)
-//   К1–К4 — река Кигач (рукав Волги) при впадении в северо-западный Каспий
+// 24 hydrophones across the northern Caspian sturgeon-poaching zones
 export const HYDROPHONES: Hydrophone[] = [
   { id: "U1", name: "Урал-1", lat: 46.6, lng: 51.5 },
   { id: "U2", name: "Урал-2", lat: 46.58, lng: 51.72 },
   { id: "U3", name: "Урал-3", lat: 46.44, lng: 51.84 },
   { id: "U4", name: "Урал-4", lat: 46.3, lng: 51.95 },
+  { id: "U5", name: "Урал-5", lat: 46.65, lng: 51.35 },
+  { id: "U6", name: "Урал-6", lat: 46.52, lng: 51.68 },
   { id: "K1", name: "Кигач-1", lat: 45.85, lng: 49.45 },
   { id: "K2", name: "Кигач-2", lat: 45.78, lng: 49.55 },
   { id: "K3", name: "Кигач-3", lat: 45.9, lng: 49.6 },
   { id: "K4", name: "Кигач-4", lat: 45.75, lng: 49.3 },
+  { id: "K5", name: "Кигач-5", lat: 45.8, lng: 49.4 },
+  { id: "K6", name: "Кигач-6", lat: 45.95, lng: 49.5 },
+  { id: "V1", name: "Волга-1", lat: 46.15, lng: 50.0 },
+  { id: "V2", name: "Волга-2", lat: 46.35, lng: 50.45 },
+  { id: "V3", name: "Волга-3", lat: 46.0, lng: 50.3 },
+  { id: "V4", name: "Волга-4", lat: 46.4, lng: 50.6 },
+  { id: "C1", name: "Каспий-1", lat: 45.95, lng: 50.8 },
+  { id: "C2", name: "Каспий-2", lat: 46.25, lng: 51.15 },
+  { id: "C3", name: "Каспий-3", lat: 46.1, lng: 50.6 },
+  { id: "C4", name: "Каспий-4", lat: 46.3, lng: 50.9 },
+  { id: "N1", name: "Север-1", lat: 46.7, lng: 50.2 },
+  { id: "N2", name: "Север-2", lat: 46.75, lng: 50.5 },
+  { id: "S1", name: "Юг-1", lat: 45.6, lng: 50.0 },
+  { id: "S2", name: "Юг-2", lat: 45.65, lng: 50.4 },
 ].map((h, i) => ({
   ...h,
   battery: 72 + ((i * 7) % 27), // 72-98, stable per buoy

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Activity, Anchor, Bell, CloudFog, Play, Radio, Ship, Square, Target, Volume2, Waves } from "lucide-react";
 import { HYDROPHONES } from "@/lib/mock-data";
-import { computeSim, createSimBoats, stepSimBoats, type SimBoat } from "@/lib/demo";
+import { computeSim, createSimBoats, stepSimBoats, isBoatDetected, type SimBoat } from "@/lib/demo";
 import { fetchWeather, fogZonesFrom, type FogZone } from "@/lib/weather";
 import type { Boat, Hydrophone, WeatherInfo } from "@/lib/types";
 import WeatherPanel from "./WeatherPanel";
@@ -85,7 +85,10 @@ export default function Home() {
   const [fogZones, setFogZones] = useState<FogZone[]>([]);
   const [soundOpen, setSoundOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedBoatId, setSelectedBoatId] = useState<string | null>(null);
+  const [resolvedBoatIds, setResolvedBoatIds] = useState<Set<string>>(new Set());
   const selectedHydrophone = hydrophones.find((h) => h.id === selectedId) ?? null;
+  const selectedBoat = boats.find((b) => b.id === selectedBoatId) ?? null;
 
   // Demo simulation loop
   useEffect(() => {
@@ -93,19 +96,22 @@ export default function Home() {
       simBoatsRef.current = [];
       setHydrophones(HYDROPHONES.map((h) => ({ ...h })));
       setBoats([]);
+      setResolvedBoatIds(new Set());
       return;
     }
-    simBoatsRef.current = createSimBoats(2);
+    simBoatsRef.current = [];
     const tick = () => {
       simBoatsRef.current = stepSimBoats(simBoatsRef.current);
+      // Filter out boats that are not detected by any hydrophone and resolved boats
+      simBoatsRef.current = simBoatsRef.current.filter((b) => isBoatDetected(b, HYDROPHONES) && !resolvedBoatIds.has(b.id));
       const { hydrophones: hp, boats: bs } = computeSim(HYDROPHONES, simBoatsRef.current);
       setHydrophones(hp);
-      setBoats(bs);
+      setBoats(bs.filter(b => !resolvedBoatIds.has(b.id)));
     };
     tick();
-    const t = setInterval(tick, 800);
+    const t = setInterval(tick, 100);
     return () => clearInterval(t);
-  }, [demoOn]);
+  }, [demoOn, resolvedBoatIds]);
 
   const spawnBoat = useCallback(() => {
     simBoatsRef.current = [...simBoatsRef.current, ...createSimBoats(1)];
@@ -135,6 +141,7 @@ export default function Home() {
           fogZones={showWeather ? fogZones : []}
           selectedId={selectedId}
           onSelectHydrophone={(id) => setSelectedId((cur) => (cur === id ? null : id))}
+          onSelectBoat={(id) => setSelectedBoatId(id)}
         />
       </div>
 
@@ -252,6 +259,60 @@ export default function Home() {
       </div>
 
       {soundOpen && <SoundSimulator onClose={() => setSoundOpen(false)} />}
+
+      {selectedBoat && (
+        <div className="pointer-events-auto fixed inset-0 z-[2000] flex items-center justify-center bg-black/50 p-4">
+          <div className="panel rounded-xl p-6 max-w-sm w-full">
+            <h2 className="text-lg font-bold mb-4">Обнаруженная лодка</h2>
+            <div className="mb-6 text-sm text-muted space-y-1">
+              <div>Позиция: {selectedBoat.lat.toFixed(4)}, {selectedBoat.lng.toFixed(4)}</div>
+              <div>Уверенность: {(selectedBoat.confidence * 100).toFixed(0)}%</div>
+              <div>Скорость: {selectedBoat.speedKn} узлов</div>
+            </div>
+            <div className="space-y-2">
+              <button
+                onClick={() => {
+                  setResolvedBoatIds(prev => new Set([...prev, selectedBoat.id]));
+                  simBoatsRef.current = simBoatsRef.current.filter(b => b.id !== selectedBoat.id);
+                  setBoats(boats.filter(b => b.id !== selectedBoat.id));
+                  setSelectedBoatId(null);
+                }}
+                className="w-full btn btn-primary rounded-lg px-4 py-2 text-sm font-medium bg-green-600 hover:bg-green-700"
+              >
+                ✓ Разрешена
+              </button>
+              <button
+                onClick={() => {
+                  setResolvedBoatIds(prev => new Set([...prev, selectedBoat.id]));
+                  simBoatsRef.current = simBoatsRef.current.filter(b => b.id !== selectedBoat.id);
+                  setBoats(boats.filter(b => b.id !== selectedBoat.id));
+                  setSelectedBoatId(null);
+                }}
+                className="w-full btn btn-primary rounded-lg px-4 py-2 text-sm font-medium bg-orange-600 hover:bg-orange-700"
+              >
+                ⚠ Активна
+              </button>
+              <button
+                onClick={() => {
+                  setResolvedBoatIds(prev => new Set([...prev, selectedBoat.id]));
+                  simBoatsRef.current = simBoatsRef.current.filter(b => b.id !== selectedBoat.id);
+                  setBoats(boats.filter(b => b.id !== selectedBoat.id));
+                  setSelectedBoatId(null);
+                }}
+                className="w-full btn btn-primary rounded-lg px-4 py-2 text-sm font-medium bg-red-600 hover:bg-red-700"
+              >
+                🚨 Патруль выслан
+              </button>
+              <button
+                onClick={() => setSelectedBoatId(null)}
+                className="w-full btn rounded-lg px-4 py-2 text-sm font-medium text-muted hover:bg-panel2"
+              >
+                Закрыть
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

@@ -47,6 +47,7 @@ export interface Boat {
   detectedBy: string[]; // hydrophone ids
   speedKn: number;
   headingDeg: number;
+  status?: "Разрешена" | "Активна" | "Патруль выслан"; // optional status when resolved
 }
 
 export interface WeatherInfo {
